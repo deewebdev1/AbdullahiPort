@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdulkareem Abdullahi — Brand & Systems Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#08080f;
+  --bg2:#0d0d17;
+  --bg3:#111120;
+  --card:#0f0f1c;
+  --card2:#141425;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.05);
+  --purple:#8b5cf6;
+  --purple2:#a78bfa;
+  --violet:#6d28d9;
+  --pink:#ec4899;
+  --green:#34d399;
+  --blue:#60a5fa;
+  --grad:linear-gradient(135deg,#8b5cf6,#ec4899);
+  --text:#ede9f5;
+  --text2:#9b97b0;
+  --text3:#5c5872;
+  --white:#fff;
+}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:2px}
+
+/* ══ NAV ══ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  padding:16px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  background:rgba(8,8,15,0.65);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border2);
+  transition:padding .3s;
+}
+.nav.s{padding:10px 48px}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.nav-logo-box{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:14px;color:#fff;
+  flex-shrink:0;
+}
+.nav-logo-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:15px;color:#fff}
+.nav-pills{
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  border-radius:100px;
+  padding:5px 6px;
+  display:flex;gap:2px;
+}
+.npill{
+  font-size:13px;font-weight:500;color:var(--text2);
+  padding:7px 18px;border-radius:100px;
+  text-decoration:none;transition:all .22s;white-space:nowrap;
+}
+.npill:hover,.npill.on{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-btn{
+  background:var(--grad);color:#fff;
+  font-size:13px;font-weight:600;
+  padding:10px 26px;border-radius:100px;
+  text-decoration:none;
+  box-shadow:0 0 22px rgba(139,92,246,.35);
+  transition:all .22s;white-space:nowrap;
+}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 6px 28px rgba(139,92,246,.5)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:8px}
+.ham span{width:20px;height:1.5px;background:var(--text2);border-radius:2px;transition:.3s}
+
+/* ══ MOBILE MENU ══ */
+.mob{display:none;position:fixed;inset:0;background:rgba(8,8,15,.97);z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mob.open{display:flex}
+.mob a{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;color:var(--text);text-decoration:none;transition:color .2s}
+.mob a:hover{color:var(--purple2)}
+.mob-x{position:absolute;top:20px;right:24px;background:none;border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:20px;cursor:pointer;padding:6px 12px;transition:all .2s}
+.mob-x:hover{border-color:var(--purple);color:var(--purple2)}
+
+/* ══ HERO ══ */
+.hero{min-height:100vh;padding-top:68px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#wc{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-glow{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 68% 38%,rgba(109,40,217,.2) 0%,transparent 70%),
+    radial-gradient(ellipse 35% 35% at 25% 65%,rgba(139,92,246,.07) 0%,transparent 60%);
+}
+.hero-body{
+  position:relative;z-index:2;
+  max-width:1160px;margin:0 auto;padding:0 48px;
+  width:100%;flex:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  min-height:calc(100vh - 68px);
+  gap:0;
+}
+/* left */
+.hl{padding:60px 0;display:flex;flex-direction:column}
+.h-hi{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(46px,6.5vw,80px);font-weight:800;
+  color:#fff;line-height:1.0;margin-bottom:14px;
+  opacity:0;animation:su .65s .1s ease forwards;
+}
+.h-hi em{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--purple2);vertical-align:super;margin-left:2px}
+.h-tag{font-size:15px;color:var(--text2);line-height:1.75;max-width:370px;margin-bottom:26px;opacity:0;animation:su .65s .2s ease forwards}
+.h-soc{display:flex;align-items:center;gap:10px;margin-bottom:30px;opacity:0;animation:su .65s .3s ease forwards}
+.h-icon{
+  width:36px;height:36px;border:1px solid var(--border);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);text-decoration:none;font-size:14px;font-weight:700;
+  background:rgba(255,255,255,0.03);transition:all .22s;
+}
+.h-icon:hover{border-color:var(--purple);color:var(--purple2);background:rgba(139,92,246,.08);transform:translateY(-2px)}
+.h-div{width:1px;height:20px;background:var(--border)}
+.h-cta{
+  background:var(--grad);color:#fff;font-size:13px;font-weight:600;
+  padding:9px 22px;border-radius:100px;text-decoration:none;
+  box-shadow:0 0 18px rgba(139,92,246,.3);transition:all .22s;
+}
+.h-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(139,92,246,.45)}
+.h-roles{opacity:0;animation:su .65s .4s ease forwards}
+.h-role{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border2)}
+.h-role:first-child{border-top:1px solid var(--border2)}
+.h-rline{width:44px;height:1px;background:linear-gradient(to right,var(--purple),transparent);flex-shrink:0}
+.h-rtxt{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:600;color:var(--text2)}
+/* right */
+.hr{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+  height:calc(100vh - 68px);
+}
+#sc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:340px;height:340px;opacity:.5;z-index:1;pointer-events:none}
+.h-name{
+  position:absolute;bottom:64px;right:0;text-align:right;z-index:3;
+  opacity:0;animation:su .65s .35s ease forwards;
+}
+.h-iam{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.5vw,44px);font-weight:700;color:var(--text2)}
+.h-nm{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(42px,7vw,92px);font-weight:800;color:#fff;line-height:.92;letter-spacing:-.02em}
+
+/* about card */
+.h-card{
+  position:relative;z-index:3;
+  max-width:1160px;margin:0 auto 40px;width:calc(100% - 96px);
+  background:rgba(255,255,255,0.035);
+  border:1px solid var(--border);border-radius:20px;
+  padding:32px 40px;
+  display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;
+  backdrop-filter:blur(12px);
+  opacity:0;animation:su .7s .85s ease forwards;
+}
+.hc-title{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}
+.hc-txt{font-size:14px;color:var(--text2);line-height:1.8;max-width:480px}
+.hc-right{display:flex;flex-direction:column;gap:16px;min-width:260px}
+.hc-item{display:flex;align-items:flex-start;gap:12px}
+.hc-ico{width:40px;height:40px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.hc-info strong{display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.hc-info span{font-size:12px;color:var(--text3)}
+
+/* ══ GENERIC SECTION ══ */
+.sec{max-width:1160px;margin:0 auto;padding:80px 48px}
+.sec-hd{text-align:center;margin-bottom:52px}
+.sec-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3.8vw,38px);font-weight:800;color:#fff}
+.sec-sub{font-size:14px;color:var(--text3);margin-top:9px}
+
+/* ══ BAND ══ */
+.band{background:var(--bg2)}
+.band2{background:var(--bg)}
+.band3{background:var(--bg3)}
+
+/* ══ EXPERIENCE ══ */
+.exp-inner{max-width:1160px;margin:0 auto;padding:80px 48px}
+.exp-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(24px,3.5vw,34px);font-weight:800;color:#fff;margin-bottom:36px}
+.exp-rows{display:flex;flex-direction:column}
+.erow{
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+  padding:22px 0;border-bottom:1px solid var(--border2);
+  transition:all .2s;cursor:default;
+}
+.erow:first-child{border-top:1px solid var(--border2)}
+.erow:hover{background:rgba(255,255,255,0.02);border-radius:10px;padding-left:14px;padding-right:14px}
+.erow-co{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:3px}
+.erow-role{font-size:13px;color:var(--text3);line-height:1.6}
+.erow-tags{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.etag{
+  font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;
+  border:1px solid var(--border);color:var(--text2);background:rgba(255,255,255,0.04);
+  white-space:nowrap;
+}
+.etag.p{border-color:rgba(139,92,246,.4);color:var(--purple2);background:rgba(139,92,246,.08)}
+.etag.k{border-color:rgba(236,72,153,.35);color:#f472b6;background:rgba(236,72,153,.07)}
+.etag.b{border-color:rgba(96,165,250,.35);color:var(--blue);background:rgba(96,165,250,.07)}
+
+/* ══ SKILLS ══ */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skcard{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:28px 24px;transition:all .3s;position:relative;overflow:hidden;cursor:default;
+}
+.skcard::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .3s}
+.skcard:hover{border-color:rgba(139,92,246,.3);transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.skcard:hover::after{opacity:1}
+.sk-ico{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:16px;transition:all .3s;
+}
+.skcard:hover .sk-ico{background:rgba(139,92,246,.2);box-shadow:0 0 18px rgba(139,92,246,.3)}
+.sk-name{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px}
+.sk-desc{font-size:13px;color:var(--text3);line-height:1.65}
+
+/* ══ SERVICES PANEL ══ */
+.svc-inner{max-width:1160px;margin:0 auto;padding:80px 48px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.svc-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple2);margin-bottom:14px}
+.svc-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:18px}
+.svc-desc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:28px}
+.svc-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--grad);color:#fff;font-size:14px;font-weight:600;
+  padding:12px 28px;border-radius:100px;text-decoration:none;
+  box-shadow:0 0 22px rgba(139,92,246,.3);transition:all .22s;
+}
+.svc-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(139,92,246,.45)}
+.svc-list{display:flex;flex-direction:column;gap:12px}
+.sitem{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;display:flex;align-items:center;gap:14px;transition:all .22s;
+}
+.sitem:hover{border-color:rgba(139,92,246,.3);transform:translateX(4px)}
+.sitem-ico{width:40px;height:40px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sitem-name{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-bottom:2px}
+.sitem-desc{font-size:12px;color:var(--text3)}
+
+/* ══ VENTURE ══ */
+.vcard{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.vtop{padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:44px;border-bottom:1px solid var(--border)}
+.vbadge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--green);background:rgba(52,211,153,.1);
+  border:1px solid rgba(52,211,153,.25);padding:5px 14px;border-radius:100px;margin-bottom:18px;
+}
+.vbadge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.vname{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:800;color:#fff;line-height:.95;margin-bottom:10px}
+.vname span{color:var(--purple2)}
+.vsub{font-size:14px;color:var(--text2);font-style:italic;margin-bottom:18px}
+.vdesc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:24px}
+.vstages{display:flex;gap:8px;flex-wrap:wrap}
+.vs{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;border:1px solid var(--border);color:var(--text3)}
+.vs.done{border-color:rgba(139,92,246,.4);color:var(--purple2);background:rgba(139,92,246,.08)}
+.vfeats{display:flex;flex-direction:column}
+.vfeat{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--border2);transition:all .2s}
+.vfeat:last-child{border-bottom:none}
+.vfeat:hover{padding-left:8px}
+.vf-ico{width:38px;height:38px;border-radius:10px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.vf-name{font-size:14px;font-weight:600;color:#fff;margin-bottom:2px}
+.vf-desc{font-size:12px;color:var(--text3)}
+.vbottom{display:grid;grid-template-columns:repeat(3,1fr);background:var(--border2)}
+.vimpact{background:var(--card);padding:28px 32px;transition:background .2s}
+.vimpact:hover{background:rgba(139,92,246,.05)}
+.vi-ico{font-size:26px;margin-bottom:12px}
+.vi-txt{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* ══ PHILOSOPHY ══ */
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pcard{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:30px 26px;position:relative;overflow:hidden;transition:all .3s;cursor:default;
+}
+.pcard::after{
+  content:'"';position:absolute;top:-12px;right:18px;
+  font-size:96px;font-family:'Bricolage Grotesque',sans-serif;
+  color:rgba(139,92,246,.06);line-height:1;pointer-events:none;
+}
+.pcard:hover{border-color:rgba(139,92,246,.3);transform:translateY(-3px)}
+.p-num{font-size:11px;font-weight:700;color:var(--purple2);letter-spacing:.1em;margin-bottom:12px}
+.p-txt{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;color:#fff;line-height:1.4}
+
+/* ══ LEADERSHIP ══ */
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lcard{
+  background:var(--card);border:1px solid var(--border);border-radius:18px;
+  padding:36px;transition:all .3s;position:relative;overflow:hidden;cursor:default;
+}
+.lcard::before{
+  content:'';position:absolute;bottom:0;right:0;
+  width:90px;height:90px;
+  background:radial-gradient(circle at bottom right,rgba(139,92,246,.12),transparent);
+  transition:all .4s;
+}
+.lcard:hover{border-color:rgba(139,92,246,.3);transform:translateY(-4px)}
+.lcard:hover::before{width:150px;height:150px}
+.l-ico{font-size:30px;margin-bottom:16px}
+.l-name{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.l-role{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--purple2);margin-bottom:12px}
+.l-desc{font-size:14px;color:var(--text2);line-height:1.75}
+
+/* ══ EDUCATION ══ */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.edu-deg{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:40px;position:relative;overflow:hidden}
+.edu-deg::before{content:'🎓';position:absolute;top:-8px;right:18px;font-size:76px;opacity:.04}
+.edu-sch{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--purple2);margin-bottom:12px}
+.edu-title{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;color:#fff;margin-bottom:8px;line-height:1.2}
+.edu-stat{font-size:13px;color:var(--text3);font-style:italic}
+.certs-box{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.certs-head{padding:22px 30px;border-bottom:1px solid var(--border2)}
+.certs-head-title{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:800;color:#fff}
+.cert-r{display:flex;align-items:center;gap:14px;padding:17px 30px;border-bottom:1px solid var(--border2);transition:background .2s}
+.cert-r:last-child{border-bottom:none}
+.cert-r:hover{background:rgba(255,255,255,0.02)}
+.cert-ico{width:36px;height:36px;border-radius:9px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.cert-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;line-height:1.4}
+.cert-by{font-size:11px;color:var(--text3)}
+
+/* ══ CONTACT ══ */
+.cont-inner{max-width:1160px;margin:0 auto;padding:80px 48px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.cont-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3.5vw,38px);font-weight:800;color:#fff;margin-bottom:12px}
+.cont-desc{font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:24px}
+.ot-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text3);margin-bottom:10px}
+.ot-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+.ot-tag{
+  font-size:12px;font-weight:600;padding:7px 16px;border-radius:100px;
+  border:1px solid var(--border);color:var(--text2);background:rgba(255,255,255,0.03);
+  transition:all .2s;cursor:default;
+}
+.ot-tag:hover{border-color:var(--purple);color:var(--purple2);background:rgba(139,92,246,.06)}
+.clinks{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.clink{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px;border-bottom:1px solid var(--border2);
+  text-decoration:none;transition:all .22s;
+}
+.clink:last-child{border-bottom:none}
+.clink:hover{background:rgba(139,92,246,.05);padding-left:34px}
+.cl-left{display:flex;align-items:center;gap:14px}
+.cl-ico{width:40px;height:40px;border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s}
+.clink:hover .cl-ico{border-color:var(--purple);background:rgba(139,92,246,.1)}
+.cl-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:3px}
+.cl-val{font-size:13px;color:var(--text)}
+.cl-arr{color:var(--text3);font-size:18px;transition:all .2s}
+.clink:hover .cl-arr{color:var(--purple2);transform:translate(3px,-3px)}
+
+/* ══ SUBSCRIBE ══ */
+.sub-band{background:var(--bg3);border-top:1px solid var(--border2)}
+.sub-inner{max-width:1160px;margin:0 auto;padding:60px 48px;display:flex;align-items:center;justify-content:space-between;gap:36px}
+.sub-h{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:5px}
+.sub-s{font-size:14px;color:var(--text2)}
+.sub-form{display:flex;border:1px solid var(--border);border-radius:100px;overflow:hidden;background:rgba(255,255,255,.04);flex-shrink:0}
+.sub-in{
+  background:transparent;border:none;outline:none;
+  padding:13px 22px;font-size:14px;color:var(--text);
+  font-family:'Inter',sans-serif;min-width:260px;
+}
+.sub-in::placeholder{color:var(--text3)}
+.sub-btn{
+  background:var(--grad);border:none;color:#fff;
+  font-size:13px;font-weight:700;padding:13px 26px;
+  cursor:pointer;border-radius:100px;margin:3px;
+  font-family:'Inter',sans-serif;transition:box-shadow .22s;
+}
+.sub-btn:hover{box-shadow:0 0 22px rgba(139,92,246,.45)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--bg);border-top:1px solid var(--border2);padding:26px 48px}
+.foot{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.foot-logo{display:flex;align-items:center;gap:8px}
+.foot-copy{font-size:12px;color:var(--text3)}
+.foot-links{display:flex;gap:18px}
+.foot-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:var(--purple2)}
+
+/* ══ ANIMATIONS ══ */
+@keyframes su{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.rev{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.rev.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1024px){
+  .nav{padding:14px 24px}.nav.s{padding:10px 24px}
+  .nav-pills{display:none}
+  .hero-body{grid-template-columns:1fr;padding:0 24px}
+  .hr{min-height:320px;height:320px}
+  .h-name{bottom:20px}
+  .h-card{margin:0 24px 32px;width:calc(100% - 48px);grid-template-columns:1fr;gap:24px}
+  .hc-right{min-width:unset}
+  .sec{padding:64px 24px}
+  .exp-inner,.svc-inner,.cont-inner,.sub-inner{padding:64px 24px}
+  .skills-grid{grid-template-columns:repeat(2,1fr)}
+  .vtop{grid-template-columns:1fr}
+  .vbottom{grid-template-columns:1fr}
+  .phil-grid{grid-template-columns:repeat(2,1fr)}
+  .lead-grid{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .cont-inner{grid-template-columns:1fr}
+  .svc-inner{grid-template-columns:1fr}
+  .sub-inner{flex-direction:column;align-items:flex-start}
+  .sub-in{min-width:200px}
+  footer{padding:20px 24px}
+  .foot{flex-direction:column;gap:12px;text-align:center}
+}
+@media(max-width:640px){
+  .skills-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .nav-btn{display:none}
+  .ham{display:flex}
+  .erow{grid-template-columns:1fr;gap:10px}
+  .erow-tags{justify-content:flex-start}
+  .phil-grid{grid-template-columns:1fr}
+  .vtop{padding:24px}
+  .sub-form{flex-direction:column;border-radius:14px;padding:8px}
+  .sub-in{min-width:unset;width:100%}
+  .sub-btn{border-radius:10px;margin:0}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <button class="mob-x" onclick="closeMob()">✕</button>
+  <a href="#about" onclick="closeMob()">About Me</a>
+  <a href="#experience" onclick="closeMob()">Experience</a>
+  <a href="#venture" onclick="closeMob()">Venture</a>
+  <a href="#skills" onclick="closeMob()">Skills</a>
+  <a href="#education" onclick="closeMob()">Education</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-box">AA</div>
+    <span class="nav-logo-name">Abdulkareem</span>
+  </a>
+  <div class="nav-pills">
+    <a href="#about" class="npill">About Me</a>
+    <a href="#experience" class="npill">Experience</a>
+    <a href="#venture" class="npill">Venture</a>
+    <a href="#skills" class="npill">Our Service</a>
+  </div>
+  <a href="#contact" class="nav-btn">Contact Me</a>
+  <div class="ham" onclick="openMob()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <canvas id="wc"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-body">
+
+    <!-- Left -->
+    <div class="hl">
+      <div class="h-hi">Hello,<em></em></div>
+      <p class="h-tag">Designing scalable brand, trust, and growth infrastructures for emerging digital ecosystems.</p>
+      <div class="h-soc">
+        <a href="mailto:abdullahiabdulkareem200@gmail.com" class="h-icon" title="Email">✉</a>
+        <a href="https://www.linkedin.com/in/abdullahi-abdulkareem-665666354" target="_blank" class="h-icon" title="LinkedIn" style="font-size:12px">in</a>
+        <a href="https://officialclimb.substack.com" target="_blank" class="h-icon" title="Substack" style="font-size:12px">S</a>
+        <div class="h-div"></div>
+        <a href="#contact" class="h-cta">Get in Touch</a>
+      </div>
+      <div class="h-roles">
+        <div class="h-role"><div class="h-rline"></div><span class="h-rtxt">Brand & Systems Architect</span></div>
+        <div class="h-role"><div class="h-rline"></div><span class="h-rtxt">Ecosystem Designer</span></div>
+        <div class="h-role"><div class="h-rline"></div><span class="h-rtxt">Trust Infrastructure Builder</span></div>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="hr">
+      <canvas id="sc"></canvas>
+      <div class="h-name">
+        <div class="h-iam">I am</div>
+        <div class="h-nm">Abdulkareem<br>Abdullahi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About card -->
+  <div class="h-card" id="about">
+    <div>
+      <div class="hc-title">About Me</div>
+      <p class="hc-txt">I'm Abdulkareem Abdullahi, a Brand &amp; Systems Architect focused on transforming fragmented ideas into structured execution systems. My work spans brand strategy, ecosystem design, operational structuring, and digital trust infrastructure — with a strong interest in emerging African digital markets. I approach brands as systems, trust as infrastructure, and growth as a function of structured execution.</p>
+    </div>
+    <div class="hc-right">
+      <div class="hc-item">
+        <div class="hc-ico">🏗️</div>
+        <div class="hc-info">
+          <strong>Build your quick brand architecture</strong>
+          <span>Positioning systems, narrative frameworks &amp; differentiation structures</span>
+        </div>
+      </div>
+      <div class="hc-item">
+        <div class="hc-ico">🌐</div>
+        <div class="hc-info">
+          <strong>Understand ecosystem design</strong>
+          <span>Trust-layer architecture, community-driven systems, cross-platform modeling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<div class="band" id="experience">
+  <div class="exp-inner">
+    <div class="exp-title rev">Engineering Success Stories</div>
+    <div class="exp-rows">
+
+      <div class="erow rev">
+        <div>
+          <div class="erow-co">CareerLens — Departmental Head, Media &amp; Communications</div>
+          <div class="erow-role">July 2025 – Present &nbsp;·&nbsp; Lead communication strategy for student guidance initiatives. Oversee digital content &amp; outreach campaigns. Structure team workflows and brand communication systems.</div>
+        </div>
+        <div class="erow-tags">
+          <span class="etag p">Brand Comms</span>
+          <span class="etag">2025 – Present</span>
+        </div>
+      </div>
+
+      <div class="erow rev d1">
+        <div>
+          <div class="erow-co">Boma's Intellectual Academy (BIA JUPEB) — Undergraduate Academic Director</div>
+          <div class="erow-role">2025 – Present &nbsp;·&nbsp; Design academic &amp; mentorship programs. Implement structured student support systems. Oversee engagement frameworks and institutional coordination.</div>
+        </div>
+        <div class="erow-tags">
+          <span class="etag b">Education</span>
+          <span class="etag">2025 – Present</span>
+        </div>
+      </div>
+
+      <div class="erow rev d2">
+        <div>
+          <div class="erow-co">Interswitch Group — Campus Ambassador</div>
+          <div class="erow-role">2025 – Present &nbsp;·&nbsp; Drive fintech awareness &amp; student onboarding. Support digital campaign visibility within campus ecosystems. Brand liaison between Interswitch and the student community.</div>
+        </div>
+        <div class="erow-tags">
+          <span class="etag k">Fintech</span>
+          <span class="etag">2025 – Present</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ SKILLS ══ -->
+<div class="band2" id="skills">
+  <div class="sec">
+    <div class="sec-hd">
+      <div class="sec-title rev">My Skills and Development</div>
+      <div class="sec-sub rev d1">Four domains. One architecture. Infinite execution.</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skcard rev">
+        <div class="sk-ico">🏗️</div>
+        <div class="sk-name">Brand Architecture</div>
+        <div class="sk-desc">Positioning systems &amp; identity clarity. Narrative frameworks. Brand differentiation structures built to compound.</div>
+      </div>
+      <div class="skcard rev d1">
+        <div class="sk-ico">🌐</div>
+        <div class="sk-name">Ecosystem Design</div>
+        <div class="sk-desc">Trust-layer verification architecture. Community-driven digital systems. Cross-platform ecosystem modeling at scale.</div>
+      </div>
+      <div class="skcard rev d2">
+        <div class="sk-ico">⚙️</div>
+        <div class="sk-name">Operations & PM</div>
+        <div class="sk-desc">Workflow optimization. Process mapping &amp; execution modeling. Team coordination frameworks that deliver results.</div>
+      </div>
+      <div class="skcard rev d3">
+        <div class="sk-ico">🎓</div>
+        <div class="sk-name">Institutional Design</div>
+        <div class="sk-desc">Academic support systems. Mentorship frameworks. Student engagement &amp; program design that scales sustainably.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<div class="band3">
+  <div class="svc-inner">
+    <div>
+      <div class="svc-label rev">Our Service</div>
+      <div class="svc-title rev d1">Innovative IT Solutions to Streamline Your<br>Business</div>
+      <p class="svc-desc rev d2">I architect structured systems that transform how organizations build their brand, operate their teams, and scale with trust as their foundation. Every engagement is built around compounding execution — not one-off deliverables.</p>
+      <a href="#contact" class="svc-cta rev d3">View More →</a>
+    </div>
+    <div>
+      <div class="svc-list">
+        <div class="sitem rev">
+          <div class="sitem-ico">🏷️</div>
+          <div>
+            <div class="sitem-name">Brand Architecture</div>
+            <div class="sitem-desc">Positioning, identity clarity &amp; narrative frameworks</div>
+          </div>
+        </div>
+        <div class="sitem rev d1">
+          <div class="sitem-ico">🔗</div>
+          <div>
+            <div class="sitem-name">Ops & Automation</div>
+            <div class="sitem-desc">Process mapping, workflow systems &amp; execution modeling</div>
+          </div>
+        </div>
+        <div class="sitem rev d2">
+          <div class="sitem-ico">🌍</div>
+          <div>
+            <div class="sitem-name">Ecosystem & Platform Design</div>
+            <div class="sitem-desc">Trust infrastructure &amp; community-driven digital systems</div>
+          </div>
+        </div>
+        <div class="sitem rev d3">
+          <div class="sitem-ico">🎯</div>
+          <div>
+            <div class="sitem-name">Strategy Consulting</div>
+            <div class="sitem-desc">High-level brand &amp; growth strategy for emerging markets</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VENTURE ══ -->
+<div class="band2" id="venture">
+  <div class="sec">
+    <div class="sec-hd">
+      <div class="sec-title rev">My Flagship Venture</div>
+      <div class="sec-sub rev d1">Trust verification infrastructure for African social commerce</div>
+    </div>
+    <div class="vcard rev">
+      <div class="vtop">
+        <div>
+          <div class="vbadge">Early Development</div>
+          <div class="vname">Trust<span>Badge</span><br>Africa</div>
+          <div class="vsub">Trust verification infrastructure for African social commerce.</div>
+          <p class="vdesc">A seller verification and trust platform designed to reduce fraud across <strong>WhatsApp, Instagram, TikTok</strong>, and local marketplaces — bringing institutional trust intelligence to Africa's booming social commerce ecosystem.</p>
+          <div class="vstages">
+            <span class="vs done">Concept Defined</span>
+            <span class="vs done">Architecture Structured</span>
+            <span class="vs">Early Development</span>
+          </div>
+        </div>
+        <div class="vfeats">
+          <div class="vfeat">
+            <div class="vf-ico">🔍</div>
+            <div><div class="vf-name">Instant Seller Search &amp; Trust Scoring</div><div class="vf-desc">Real-time credibility ratings for any seller profile</div></div>
+          </div>
+          <div class="vfeat">
+            <div class="vf-ico">✅</div>
+            <div><div class="vf-name">Verification Badges</div><div class="vf-desc">Visual trust signals for credible businesses</div></div>
+          </div>
+          <div class="vfeat">
+            <div class="vf-ico">📱</div>
+            <div><div class="vf-name">Mobile ID &amp; Domain Analysis</div><div class="vf-desc">Multi-layer identity verification system</div></div>
+          </div>
+          <div class="vfeat">
+            <div class="vf-ico">👥</div>
+            <div><div class="vf-name">Community-Driven Reporting</div><div class="vf-desc">Crowd-sourced fraud detection network</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="vbottom">
+        <div class="vimpact"><div class="vi-ico">🛡️</div><div class="vi-txt">Reduce fraudulent transactions across social commerce platforms</div></div>
+        <div class="vimpact"><div class="vi-ico">📈</div><div class="vi-txt">Increase visible seller credibility and buyer confidence</div></div>
+        <div class="vimpact"><div class="vi-ico">💡</div><div class="vi-txt">Empower buyers with real-time trust intelligence</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHILOSOPHY / RECENT PROJECTS ══ -->
+<div class="band">
+  <div class="sec">
+    <div class="sec-hd">
+      <div class="sec-title rev">My Recent Project &amp; Philosophy</div>
+      <div class="sec-sub rev d1">The principles that guide every system I build</div>
+    </div>
+    <div class="phil-grid">
+      <div class="pcard rev"><div class="p-num">01</div><div class="p-txt">Brands are systems, not aesthetics</div></div>
+      <div class="pcard rev d1"><div class="p-num">02</div><div class="p-txt">Trust is infrastructure, not assumption</div></div>
+      <div class="pcard rev d2"><div class="p-num">03</div><div class="p-txt">Growth without operational clarity creates instability</div></div>
+      <div class="pcard rev"><div class="p-num">04</div><div class="p-txt">Structured execution compounds over time</div></div>
+      <div class="pcard rev d1"><div class="p-num">05</div><div class="p-txt">Emerging markets require institutional thinking</div></div>
+      <div class="pcard rev d2"><div class="p-num">06</div><div class="p-txt">Every brand touchpoint is a trust signal — design it intentionally</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LEADERSHIP ══ -->
+<div class="band2">
+  <div class="sec">
+    <div class="sec-hd">
+      <div class="sec-title rev">Leadership &amp; Initiatives</div>
+      <div class="sec-sub rev d1">Building communities around structure and shared growth</div>
+    </div>
+    <div class="lead-grid">
+      <div class="lcard rev">
+        <div class="l-ico">🏛️</div>
+        <div class="l-name">C.L.I.M.B Collective</div>
+        <div class="l-role">Founder</div>
+        <div class="l-desc">A chamber for brand builders fostering collaboration, mentorship, and ecosystem growth through structured knowledge-sharing systems. Built to create institutional clarity for brand builders across Africa.</div>
+      </div>
+      <div class="lcard rev d1">
+        <div class="l-ico">💬</div>
+        <div class="l-name">Digital Community Platform</div>
+        <div class="l-role">Founder</div>
+        <div class="l-desc">Built and managed a structured WhatsApp-based ecosystem focused on growth, insights, and engagement strategy — proving that even informal platforms can be architected for structured, measurable impact.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EDUCATION ══ -->
+<div class="band3" id="education">
+  <div class="sec">
+    <div class="sec-hd">
+      <div class="sec-title rev">Education &amp; Credentials</div>
+      <div class="sec-sub rev d1">The foundations that build the architecture</div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-deg rev">
+        <div class="edu-sch">University of Lagos</div>
+        <div class="edu-title">BSc. Business<br>Administration</div>
+        <div class="edu-stat">Ongoing — Building institutional knowledge in business strategy, operations, and organizational behavior.</div>
+      </div>
+      <div class="certs-box rev d1">
+        <div class="certs-head"><div class="certs-head-title">Certifications</div></div>
+        <div class="cert-r">
+          <div class="cert-ico">📋</div>
+          <div><div class="cert-name">Predictive Project Management Professional (PMP)</div><div class="cert-by">Project Management Institute (PMI)</div></div>
+        </div>
+        <div class="cert-r">
+          <div class="cert-ico">🏛️</div>
+          <div><div class="cert-name">Leadership &amp; Organizational Culture</div><div class="cert-by">University of Windsor</div></div>
+        </div>
+        <div class="cert-r">
+          <div class="cert-ico">🌱</div>
+          <div><div class="cert-name">SDG Innovation Bootcamp</div><div class="cert-by">Innovation for Sustainable Development</div></div>
+        </div>
+        <div class="cert-r">
+          <div class="cert-ico">💡</div>
+          <div><div class="cert-name">Design Thinking from a Business Perspective</div><div class="cert-by">Unilever</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="band2" id="contact">
+  <div class="cont-inner">
+    <div>
+      <div class="cont-title rev">Ready to Build<br>Something That Lasts?</div>
+      <p class="cont-desc rev d1">Whether you're looking to architect a brand system, explore a partnership, or tap into structured strategic thinking — I'm open to conversations that compound over time.</p>
+      <div class="ot-label rev d2">Open To</div>
+      <div class="ot-tags rev d2">
+        <span class="ot-tag">Strategy Consulting</span>
+        <span class="ot-tag">Brand Structuring</span>
+        <span class="ot-tag">Partnerships</span>
+        <span class="ot-tag">Mentorship</span>
+        <span class="ot-tag">Speaking</span>
+      </div>
+    </div>
+    <div class="clinks rev d1">
+      <a href="mailto:abdullahiabdulkareem200@gmail.com" class="clink">
+        <div class="cl-left"><div class="cl-ico">✉️</div><div><div class="cl-lbl">Email</div><div class="cl-val">abdullahiabdulkareem200@gmail.com</div></div></div>
+        <div class="cl-arr">↗</div>
+      </a>
+      <a href="https://www.linkedin.com/in/abdullahi-abdulkareem-665666354" target="_blank" class="clink">
+        <div class="cl-left"><div class="cl-ico">💼</div><div><div class="cl-lbl">LinkedIn</div><div class="cl-val">abdullahi-abdulkareem-665666354</div></div></div>
+        <div class="cl-arr">↗</div>
+      </a>
+      <a href="https://officialclimb.substack.com" target="_blank" class="clink">
+        <div class="cl-left"><div class="cl-ico">✍️</div><div><div class="cl-lbl">Substack</div><div class="cl-val">officialclimb.substack.com</div></div></div>
+        <div class="cl-arr">↗</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SUBSCRIBE ══ -->
+<div class="sub-band">
+  <div class="sub-inner">
+    <div>
+      <div class="sub-h">Subscribe to my newsletter</div>
+      <div class="sub-s">Brand strategy insights, system thinking frameworks, and African market perspectives — delivered to your inbox.</div>
+    </div>
+    <form class="sub-form" onsubmit="handleSub(event)">
+      <input class="sub-in" type="email" placeholder="Enter your email address" required>
+      <button class="sub-btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot">
+    <div class="foot-logo">
+      <div class="nav-logo-box" style="width:28px;height:28px;font-size:12px">AA</div>
+      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px;color:var(--text)">Abdulkareem Abdullahi</span>
+    </div>
+    <div class="foot-copy">© <span id="yr"></span> Abdulkareem Abdullahi. All rights reserved.</div>
+    <div class="foot-links">
+      <a href="#home">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#venture">Venture</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* year */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* nav */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('s', scrollY > 50));
+
+/* mobile */
+function openMob(){document.getElementById('mob').classList.add('open')}
+function closeMob(){document.getElementById('mob').classList.remove('open')}
+
+/* subscribe */
+function handleSub(e){
+  e.preventDefault();
+  const b=e.target.querySelector('button');
+  b.textContent='Subscribed! ✓';
+  b.style.background='linear-gradient(135deg,#059669,#10b981)';
+  setTimeout(()=>{b.textContent='Subscribe';b.style.background='';e.target.reset()},3000);
+}
+
+/* scroll reveal */
+const revEls = document.querySelectorAll('.rev');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in') });
+},{threshold:.1,rootMargin:'0px 0px -48px 0px'}).observe
+? (()=>{
+  const o=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.1,rootMargin:'0px 0px -48px 0px'});
+  revEls.forEach(el=>o.observe(el));
+})() : revEls.forEach(el=>el.classList.add('in'));
+
+/* ── WAVE BACKGROUND ── */
+(function(){
+  const c=document.getElementById('wc');
+  const ctx=c.getContext('2d');
+  let W,H,t=0;
+  function resize(){
+    W=c.width=c.offsetWidth||window.innerWidth;
+    H=c.height=c.offsetHeight||window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  function drawWave(yBase,amp,freq,phase,alpha){
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for(let x=0;x<=W;x+=2){
+      const y=yBase + Math.sin((x/W)*freq*Math.PI*2+phase)*amp
+                    + Math.sin((x/W)*freq*Math.PI*2*0.7+phase*1.3)*amp*0.4;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
+    ctx.fillStyle=`rgba(109,40,217,${alpha})`;
+    ctx.fill();
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    drawWave(H*.55,30,1.1,t*.5,  .13);
+    drawWave(H*.58,24,1.4,t*.7+1,.10);
+    drawWave(H*.61,20,1.8,t*.9+2,.08);
+    drawWave(H*.64,16,2.2,t*.6+3,.06);
+    drawWave(H*.68,12,2.6,t*.8+4,.04);
+    t+=.005;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ── 3D SPHERE ── */
+(function(){
+  const c=document.getElementById('sc');
+  const ctx=c.getContext('2d');
+  c.width=340;c.height=340;
+  const CX=170,CY=170,R=118;
+  let ang=0;
+
+  /* generate points */
+  const pts=[];
+  for(let la=-Math.PI/2;la<=Math.PI/2;la+=Math.PI/11){
+    for(let lo=0;lo<Math.PI*2;lo+=Math.PI/11){
+      pts.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]);
+    }
+  }
+
+  /* latitude rings */
+  const rings=[];
+  for(let la=-Math.PI/2;la<=Math.PI/2;la+=Math.PI/4){
+    const r=[];
+    for(let lo=0;lo<=Math.PI*2;lo+=0.06){
+      r.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]);
+    }
+    rings.push(r);
+  }
+
+  /* meridians */
+  const mers=[];
+  for(let lo=0;lo<Math.PI*2;lo+=Math.PI/3){
+    const m=[];
+    for(let la=-Math.PI/2;la<=Math.PI/2;la+=0.06){
+      m.push([Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo)]);
+    }
+    mers.push(m);
+  }
+
+  function project(x,y,z,ca,sa){
+    const rx=x*ca-z*sa, rz=x*sa+z*ca;
+    const sc=1/(2.1-rz*.55);
+    return{sx:CX+rx*R*sc, sy:CY+y*R*sc, br:(rz+1)/2};
+  }
+
+  function drawLine(pts3d,ca,sa,alpha){
+    ctx.beginPath();
+    let first=true;
+    pts3d.forEach(([x,y,z])=>{
+      const {sx,sy,br}=project(x,y,z,ca,sa);
+      if(br<0){first=true;return}
+      first?ctx.moveTo(sx,sy):ctx.lineTo(sx,sy);
+      first=false;
+    });
+    ctx.strokeStyle=`rgba(139,92,246,${alpha})`;
+    ctx.lineWidth=.7;ctx.stroke();
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,340,340);
+    const ca=Math.cos(ang),sa=Math.sin(ang);
+
+    /* rings + meridians */
+    rings.forEach(r=>drawLine(r,ca,sa,.15));
+    mers.forEach(m=>drawLine(m,ca,sa,.10));
+
+    /* dots */
+    pts.forEach(([x,y,z])=>{
+      const{sx,sy,br}=project(x,y,z,ca,sa);
+      if(br<.05)return;
+      ctx.beginPath();
+      ctx.arc(sx,sy,br*2.2+.2,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${139+Math.round(br*40)},${92+Math.round(br*20)},246,${br*.7+.05})`;
+      ctx.fill();
+    });
+
+    ang+=.006;
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
